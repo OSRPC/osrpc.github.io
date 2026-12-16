@@ -14,7 +14,7 @@ nav{padding-top:14px;padding-bottom:14px;gap:12px 24px}.brand{display:inline-fle
  <div class="switch" role="group" aria-label="Language / Lingua / Idioma" hidden><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="it" aria-pressed="false">Italiano</button><button type="button" lang="es" aria-pressed="false">Español</button></div></div>
  <p class="dates" aria-live="polite">Read the latest Parkinson’s news and AI analyses for patients and clinicians.</p>
  <div class="grid" hidden></div>
- <div class="foot"><p>AI drafts await independent review. For education only.</p><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/highlights/README.md">Highlights, sources and archive ↗</a></div>
+ <div class="foot"><p>AI drafts await independent review. For education only.</p><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/highlights/README.md">Highlights, sources and archive</a></div>
 </section>
 <script>
 (()=>{
@@ -22,9 +22,9 @@ nav{padding-top:14px;padding-bottom:14px;gap:12px 24px}.brand{display:inline-fle
  const box=document.getElementById('highlights'), grid=box.querySelector('.grid'), picker=box.querySelector('.switch');
  const repo='OSRPC/open-parkinsons-research', path='highlights/README.md', base='https://github.com/'+repo+'/blob/main/';
  const copy={
-  en:['English','Daily research highlights','Selection','Last checked','AI-generated drafts. Independent scientific, community and translation reviews pending. For education only.','Highlights, sources and archive ↗'],
-  it:['Italiano','Ricerca in evidenza','Selezione','Ultimo controllo','Bozze generate dall’IA per informazione. Si attendono le revisioni indipendenti di esperti, comunità e traduttori.','Selezione, fonti e archivio ↗'],
-  es:['Español','Investigación destacada','Selección','Última comprobación','Borradores de IA con fines informativos. Pendientes de revisión independiente por especialistas, la comunidad y traductores.','Selección, fuentes y archivo ↗']
+  en:['English','Daily research highlights','Selection','Last checked','AI-generated drafts. Independent scientific, community and translation reviews pending. For education only.','Highlights, sources and archive'],
+  it:['Italiano','Ricerca in evidenza','Selezione','Ultimo controllo','Bozze generate dall’IA per informazione. Si attendono le revisioni indipendenti di esperti, comunità e traduttori.','Selezione, fonti e archivio'],
+  es:['Español','Investigación destacada','Selección','Última comprobación','Borradores de IA con fines informativos. Pendientes de revisión independiente por especialistas, la comunidad y traductores.','Selección, fuentes y archivo']
  };
  // Read only the three card sections as text. Never insert remote HTML or follow arbitrary links.
  function parse(md){
@@ -57,7 +57,7 @@ nav{padding-top:14px;padding-bottom:14px;gap:12px 24px}.brand{display:inline-fle
   for(const c of groups[lang]){
    const article=add(fragment,'article','','panel');add(article,'span',c.tag,'tag');add(article,'h3',c.title);add(article,'p',c.patient);
    const details=add(article,'details');add(details,'summary',c.note[1]);add(details,'p',c.note[2]);
-   const links=add(article,'div','','links');add(links,'a',c.links[1]+' ↗').href=base+c.links[2];add(links,'a',c.links[3]+' ↗').href=base+path+'#'+c.links[4];
+   const links=add(article,'div','','links');add(links,'a',c.links[1]).href=base+c.links[2];add(links,'a',c.links[3]).href=base+path+'#'+c.links[4];
   }
   grid.replaceChildren(fragment);grid.hidden=false;picker.hidden=false;
  }
