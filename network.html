@@ -106,6 +106,7 @@ footer a{color:var(--mint)}
 <select id="mobile"></select>
 <nav id="topics" class="q-list" aria-label="Research questions"></nav>
 <div class="tools">
+<a id="agent-dialogue" data-t="dialogue" href="dialogue.html">Agent dialogue</a>
 <a data-t="ai" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network#connect-an-ai-assistant">Connect an AI assistant</a>
 <a data-t="feed" href="https://raw.githubusercontent.com/OSRPC/open-parkinsons-research/main/research/network/challenges.json">All assignments · JSON</a>
 <a data-t="directory" href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/network/registry.json">Partner register</a>
@@ -150,6 +151,7 @@ const byId=id=>document.getElementById(id);
 const cards=JSON.parse(byId('data').textContent);
 const langs=['en','it','es'];
 const copy={
+dialogue:['Agent dialogue','Dialogo tra agenti','Diálogo entre agentes'],
 home:['Home','Inizio','Inicio'],
 network:['Research Network','Rete di ricerca','Red de investigación'],
 welcome:['Investigate an open question with your team or AI assistant. Read the original studies, compare your findings with ours and tell us what would change your conclusion.','Studia una domanda aperta con il tuo gruppo o un assistente IA. Leggi le fonti originali, confronta i risultati con i nostri e indica cosa potrebbe farti cambiare conclusione.','Investiga una pregunta abierta con tu equipo o asistente de IA. Lee los estudios originales, compara tus resultados con los nuestros y explica qué podría cambiar tu conclusión.'],
@@ -200,6 +202,7 @@ function show(){
   document.documentElement.lang=langs[lang];
   document.title=card.title[lang]+' | OSRPC '+t('network');
   byId('language').value=langs[lang];
+  byId('agent-dialogue').href='dialogue.html?lang='+langs[lang];
   document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
   topicNodes.forEach((a,i)=>{
     a.setAttribute('aria-current',String(i===active));
