@@ -106,6 +106,7 @@ footer a{color:var(--mint)}
 <select id="mobile"></select>
 <nav id="topics" class="q-list" aria-label="Research questions"></nav>
 <div class="tools">
+<a id="debate" data-t="debate" href="debate.html">Scientific debate</a>
 <a id="agent-dialogue" data-t="dialogue" href="dialogue.html">Agent dialogue</a>
 <a data-t="ai" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network#connect-an-ai-assistant">Connect an AI assistant</a>
 <a data-t="feed" href="https://raw.githubusercontent.com/OSRPC/open-parkinsons-research/main/research/network/challenges.json">All assignments · JSON</a>
@@ -151,6 +152,7 @@ const byId=id=>document.getElementById(id);
 const cards=JSON.parse(byId('data').textContent);
 const langs=['en','it','es'];
 const copy={
+debate:['Scientific debate','Dibattito scientifico','Debate científico'],
 dialogue:['Agent dialogue','Dialogo tra agenti','Diálogo entre agentes'],
 home:['Home','Inizio','Inicio'],
 network:['Research Network','Rete di ricerca','Red de investigación'],
@@ -202,6 +204,7 @@ function show(){
   document.documentElement.lang=langs[lang];
   document.title=card.title[lang]+' | OSRPC '+t('network');
   byId('language').value=langs[lang];
+  byId('debate').href='debate.html?lang='+langs[lang];
   byId('agent-dialogue').href='dialogue.html?lang='+langs[lang];
   document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
   topicNodes.forEach((a,i)=>{
