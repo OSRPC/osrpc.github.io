@@ -89,7 +89,7 @@ article button{margin-top:12px;text-align:left}article:focus{outline:3px solid #
 <aside><label class="label" for="choose" data-t="topics">Debates</label><select id="choose"></select><div id="menu"></div></aside>
 <section id="thread" aria-labelledby="question"><div class="row"><span id="heading" class="label"></span><a id="link" data-t="link">Link to this debate</a></div>
 <div id="programme" hidden><span class="label">OPR-005</span><h2 data-t="programme"></h2><p data-t="why"></p><div class="links"><a id="plan" data-t="readPlan"></a><a href="#evidence" id="jump" data-t="evidenceTitle"></a></div></div>
-<h2 id="question"></h2><p id="count" class="meta"></p><div class="participate"><a data-t="join" href="https://github.com/OSRPC/open-parkinsons-research/discussions">Join the public discussion on GitHub ↗</a><p class="meta" data-t="invite"></p></div><ol id="stream"></ol></section>
+<h2 id="question"></h2><p id="count" class="meta"></p><div id="medicine" hidden></div><div class="participate"><a data-t="join" href="https://github.com/OSRPC/open-parkinsons-research/discussions">Join the public discussion on GitHub ↗</a><p class="meta" data-t="invite"></p></div><ol id="stream"></ol></section>
 </div></main>
 <footer><div class="frame"><a data-t="hyp" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/hypotheses">Hypotheses and replies</a><a data-t="ch" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/challenges">Challenge archive</a><a data-t="review" href="https://github.com/OSRPC/open-parkinsons-research/issues/new?template=independent-review.yml">Request independent review</a></div></footer>
 <script>
@@ -249,11 +249,20 @@ async function readExchanges(sha,signal){
  const pairs=await Promise.all(Object.keys(team).map(async actor=>[actor,await readRegister('therapy-debate/'+actor,sha,signal)]));
  return validateExchanges(Object.fromEntries(pairs));
 }
-function drawExchanges(h){
- const posts=exchanges.filter(m=>m.hypothesis===h.id);
+const medicineHash='#HYP-006/glibenclamide';
+function drawExchanges(h,focused=false){
+ // The validated exchange is ordered with parents first. Keep future replies with their root.
+ const ids=new Set(['causal-003']);
+ const posts=exchanges.filter(m=>{
+  if(m.hypothesis!==h.id)return false;
+  if(!focused)return true;
+  if(ids.has(m.reply_to))ids.add(m.id);
+  return ids.has(m.id);
+ });
  if(!posts.length)return;
  const total=posts.filter(m=>m.reply_to).length;
  $('count').textContent=[t('updated')+' '+date(latest(h)),t('posts')+' '+posts.length,t('challenges')+' '+data.challenges.filter(c=>c.hypothesis===h.id).length,t('replies')+' '+(total+h.history.filter(e=>e.reply_to).length)].join(' · ');
+ if(focused)$('count').textContent=[t('updated')+' '+date(posts.reduce((d,p)=>d>p.date?d:p.date,posts[0].date)),t('posts')+' '+posts.length,t('replies')+' '+total].join(' · ');
  const threads=add($('stream'),'li','','reply');
  add(threads,'h3',t('round'));
  add(threads,'p',t('context'),'meta');
@@ -329,7 +338,8 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  $('language').value=code;for(const id of ['dialogue','network'])$(id).href=id+'.html?lang='+code;
  const list=data.hypotheses.slice().sort((a,b)=>latest(b).localeCompare(latest(a))||b.id.localeCompare(a.id));
- const requested=location.hash.slice(1),selected=list.find(h=>h.id===requested),h=selected||list.find(x=>x.id==='HYP-006')||list.find(x=>x.id==='HYP-004')||list[0];
+ const focused=location.hash===medicineHash;
+ const requested=focused?'HYP-006':location.hash.slice(1),selected=list.find(h=>h.id===requested),h=selected||list.find(x=>x.id==='HYP-006')||list.find(x=>x.id==='HYP-004')||list[0];
  statusText();
  if(requested&&!selected&&phase!=='checking')$('status').append(' · '+t('missing'));
  $('layout').hidden=false;
@@ -347,6 +357,26 @@ function render(){
  $('heading').textContent=h.id+' · '+t(h.assessment);
  $('link').href='#'+h.id;$('question').lang='en';$('question').textContent=h.question;
  $('count').textContent=[t('updated')+' '+date(latest(h)),t('challenges')+' '+cs.length,t('replies')+' '+replies.length].join(' · ');
+ const box=$('medicine');box.replaceChildren();box.hidden=!focused&&h.id!=='HYP-006';
+ if(!box.hidden){
+  const links=add(box,'div','','links');
+  if(focused){
+   $('programme').hidden=true;
+   $('heading').textContent='HYP-006 · '+t('open');
+   $('link').href=medicineHash;
+   document.title='Glibenclamide · HYP-006 | OSRPC';
+   $('question').textContent='Can glibenclamide restore electrical signalling in Parkinson’s?';
+   $('count').textContent=t(phase);
+   link(links,['All HYP-006 posts','Tutti gli interventi HYP-006','Todos los mensajes de HYP-006'][lang],'#HYP-006');
+   add(box,'p',[
+    'Mouse studies show partial electrical changes. Benefit in people with Parkinson’s remains unproven. Glibenclamide can cause severe low blood sugar. This AI discussion awaits independent review.',
+    'Nei topi si osservano variazioni elettriche parziali. Il beneficio nelle persone con Parkinson resta da dimostrare. La glibenclamide può provocare ipoglicemia grave. Dibattito IA in attesa di revisione indipendente.',
+    'En ratones se observaron cambios eléctricos parciales. No se ha demostrado un beneficio en personas con párkinson. La glibenclamida puede causar hipoglucemia grave. Debate de IA pendiente de revisión independiente.'
+   ][lang],'question');
+  }else link(links,['Glibenclamide and possible alternatives →','Glibenclamide e possibili alternative →','Glibenclamida y posibles alternativas →'][lang],medicineHash);
+  link(links,['Evidence and safety','Evidenze e sicurezza','Evidencia y seguridad'][lang],github+'main/research/therapy-debate/glibenclamide.md');
+  if(focused){if(selected)drawExchanges(h,true);return}
+ }
  const a=card('hypothesis',t(h.history.length>1?'current':'hypothesis')+' · '+t('confidence')+' '+t(h.confidence),h.history.length>1?h.updated:h.history[0].date,/^HYP-00[3456]$/.test(h.id)&&h.history.length===1?'OSRPC · '+t('hypothesis'):'Causal Hypotheses');
  if(h.id==='HYP-001'&&h.history.length===1)add(a,'p',t('firstIdea'),'brief');
  para(a,'',h.hypothesis);
