@@ -305,6 +305,10 @@ function showProgramme(h){
  for(const m of bioMessages){
   const clinical=m.report.startsWith('clinical/');
   const a=card(clinical?'hypothesis':'reply','OPR-005 · '+t(m.reply_to?'answerLabel':'promptLabel'),m.report.split('/')[1].slice(0,10),clinical?'Clinical Evidence':'Genetics and Biomarkers');
+  if(m.report==='clinical/2026-12-17-OPR-005-padova-electrical-recovery'){
+   const summary=['The PADOVA trial followed changes in movement. The main comparison was inconclusive. A motor score cannot tell us whether a neuron’s membrane has recovered.','Lo studio PADOVA ha seguito i cambiamenti del movimento. Il confronto principale è rimasto inconcludente. Un punteggio motorio non può dirci se la membrana di un neurone si è ripristinata.','El ensayo PADOVA evaluó cambios en el movimiento. La comparación principal no fue concluyente. Una puntuación motora no indica si la membrana de una neurona se ha recuperado.'];
+   add(a,'p',summary[lang],'brief');
+  }
   para(a,'',m.answer);para(a,t('question'),m.question);
   const links=add(a,'div','','links');link(links,t('readEvidence'),report(m.report));if(m.reply_to)link(links,t('goBack'),report(m.reply_to));
  }
@@ -344,6 +348,12 @@ function render(){
  }
  for(const e of h.history.slice(1))events.push({date:e.date,e});
  events.sort((a,b)=>a.date.localeCompare(b.date));
+ // The two records share a date. CHL-006 examines the published reply to CHL-005.
+ const followUp=events.findIndex(x=>x.c?.id==='CHL-006'&&!x.i);
+ const response=events.findIndex(x=>x.e.reply_to==='CHL-005');
+ if(followUp>=0&&response>followUp&&events[response].date===events[followUp].date){
+  events.splice(followUp,0,events.splice(response,1)[0]);
+ }
  for(const {date:when,c,e,i} of events){
   if(c&&!i){
    const b=card('challenge',t('challenge')+' · '+c.id+' · '+t(c.assessment),when,'Scientific Challenger');
