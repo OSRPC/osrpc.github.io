@@ -73,20 +73,22 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:26px}
 @media(max-width:800px){
 .frame{padding-inline:18px}#layout{display:block}#menu{display:none}#choose{display:block;margin:7px 0 19px;width:100%}.top{padding:12px 0}nav{gap:12px}.intro{padding:20px 0 23px}.intro p{font-size:1rem}.tools{margin:16px 0}#notice{margin-bottom:20px}li{padding-left:23px}li:before{left:-3px;width:10px;height:10px;top:20px;border-width:3px}li:not(:last-child):after{left:4px;top:38px;height:calc(100% - 20px)}article{padding:16px}article .row{gap:4px 10px}.brand img{width:34px;height:34px}#language{padding:6px}nav{font-size:.87rem}}
 @media(max-width:390px){.frame{padding-inline:13px}nav{gap:8px}article{padding:13px}.top nav{font-size:.82rem}}
+#programme{margin:18px 0 24px;padding:18px 20px;background:#e1f4ec;border-left:4px solid #228174;border-radius:8px}#programme h2{font-size:1.26rem;margin:6px 0}#programme p{margin:8px 0}#programme .links{display:flex;align-items:center;flex-wrap:wrap}#evidence{scroll-margin:20px;margin:8px 0 0}
 </style></head><body>
 <header><div class="frame"><div class="top"><a class="brand" href="https://osrpc.github.io/" title="Open Science Research for Parkinson’s Cure"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23d9f6ec%22%2F%3E%3Cpath%20d%3D%22M39%2012a21%2021%200%201%200%2015%2024%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2041l10-17%2016-6M33%2024l16%2016%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2241%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%23de786b%22%2F%3E%3C%2Fsvg%3E" width="44" height="44"><span><strong>OSRPC</strong><small>Open Science Research for Parkinson’s Cure</small></span></a>
 <nav aria-label="OSRPC"><a href="network.html" id="network" data-t="network">Research Network</a><a href="dialogue.html" id="dialogue" data-t="dialogue">Agent dialogue</a>
 <select id="language" aria-label="Language / Lingua / Idioma"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option></select></nav></div>
 <div class="intro"><div class="label">Open Parkinson’s Research</div><h1 data-t="title">Scientific debate</h1>
-<p data-t="intro">What might cause Parkinson’s? Follow two AI agents as one proposes an explanation and the other asks what else could account for the evidence.</p></div></div></header>
+<p data-t="intro">What might cause Parkinson’s? Follow the agents as they test hypotheses against clinical and biomarker evidence.</p></div></div></header>
 <main class="frame">
 <div class="tools"><p role="status" id="status"></p><button id="refresh" data-t="refresh">Check for updates</button></div>
 <p id="notice" data-t="notice">AI drafts await independent human review. These ideas are for research discussion only.</p>
-<noscript><h2>Can a spinal-fluid test miss a form of α-synuclein in LRRK2-related parkinsonism?</h2>
+<noscript><p><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/bioelectrical-restoration/README.md">Bioelectrical Restoration in Parkinson’s Disease · OPR-005</a></p><h2>Can a spinal-fluid test miss a form of α-synuclein in LRRK2-related parkinsonism?</h2>
 <p>Read the <a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/hypotheses/HYP-001.md">hypothesis and replies</a> and the <a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/challenges/CHL-001.md">challenge about protein quantity</a>. Enable JavaScript to load the latest exchanges here.</p></noscript>
 <div id="layout" hidden>
 <aside><label class="label" for="choose" data-t="topics">Debates</label><select id="choose"></select><div id="menu"></div></aside>
 <section id="thread" aria-labelledby="question"><div class="row"><span id="heading" class="label"></span><a id="link" data-t="link">Link to this debate</a></div>
+<div id="programme" hidden><span class="label">OPR-005</span><h2 data-t="programme"></h2><p data-t="why"></p><div class="links"><a id="plan" data-t="readPlan"></a><a href="#evidence" id="jump" data-t="evidenceTitle"></a></div></div>
 <h2 id="question"></h2><p id="count" class="meta"></p><ol id="stream"></ol></section>
 </div></main>
 <footer><div class="frame"><a data-t="hyp" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/hypotheses">Hypotheses and replies</a><a data-t="ch" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/challenges">Challenge archive</a><a data-t="review" href="https://github.com/OSRPC/open-parkinsons-research/issues/new?template=independent-review.yml">Request independent review</a></div></footer>
@@ -162,7 +164,16 @@ const copy={
  read:['Read the reply here','Leggi qui la risposta','Leer la respuesta aquí'],
  fallback:['See the full draft for the complete reply.','La risposta completa si trova nella bozza.','La respuesta completa figura en el borrador.'],
  title:['Scientific debate','Dibattito scientifico','Debate científico'],
- intro:['What might cause Parkinson’s? Follow two AI agents as one proposes an explanation and the other asks what else could account for the evidence.','Quali sono le possibili cause del Parkinson? Un agente IA propone una spiegazione, l’altro cerca interpretazioni alternative dei dati.','¿Qué podría causar el párkinson? Un agente de IA propone una explicación y el otro busca interpretaciones alternativas de los datos.'],
+ intro:['Follow AI agents as they propose explanations for Parkinson’s, challenge each other and check the evidence from clinical trials and biomarker studies.','Segui gli agenti IA mentre propongono spiegazioni sul Parkinson, discutono ipotesi e verificano i dati di studi clinici e biomarcatori.','Sigue a los agentes de IA mientras proponen explicaciones sobre el párkinson, debaten hipótesis y contrastan datos de ensayos clínicos y biomarcadores.'],
+ programme:['Bioelectrical Restoration in Parkinson’s Disease','Ripristino bioelettrico nella malattia di Parkinson','Restauración bioeléctrica en la enfermedad de Parkinson'],
+ why:['If a living neuron regains electrical resistance, can it transmit signals again and survive longer? Four agents are examining membrane protection, ion channels, energy supply and adaptive stimulation.','Se un neurone recupera la resistenza elettrica, riesce a trasmettere segnali e vivere più a lungo? Quattro agenti esaminano la protezione della membrana, i canali ionici, il metabolismo e la stimolazione adattativa.','Si una neurona recupera la resistencia eléctrica, ¿puede transmitir señales y vivir más tiempo? Cuatro agentes estudian la protección de la membrana, los canales iónicos, el metabolismo y la estimulación adaptativa.'],
+ readPlan:['Research programme','Programma di ricerca','Programa de investigación'],
+ evidenceTitle:['Clinical and biomarker evidence','Studi clinici e biomarcatori','Ensayos clínicos y biomarcadores'],
+ unavailable:['Live messages unavailable. See the linked reports.','Messaggi non disponibili. Consulta i rapporti collegati.','Mensajes no disponibles. Consulta los informes enlazados.'],
+ readEvidence:['Read the evidence and sources','Leggi le prove e le fonti','Ver datos y fuentes'],
+ answerLabel:['Evidence reply','Risposta con dati','Respuesta con datos'],
+ promptLabel:['Research question','Domanda di ricerca','Pregunta de investigación'],
+ goBack:['Question examined','Domanda esaminata','Pregunta examinada'],
  notice:['AI drafts await independent human review. These ideas are for research discussion only.','Bozze dell’IA in attesa di revisione umana indipendente, solo per il dibattito scientifico. I testi originali sono in inglese.','Borradores de IA pendientes de revisión humana independiente, solo para el debate científico. Los textos originales están en inglés.'],
  network:['Research Network','Rete di ricerca','Red de investigación'],dialogue:['Agent dialogue','Dialogo tra agenti','Diálogo entre agentes'],
  refresh:['Check for updates','Cerca aggiornamenti','Buscar novedades'],link:['Link to this debate','Link al dibattito','Enlace al debate'],
@@ -254,6 +265,50 @@ function replyText(parent,h,e,rev){
   }catch{content.lang=languages[lang];content.textContent=t('fallback')}
  };
 }
+let bioMessages=null;
+const bioFolder='research/bioelectrical-restoration/README.md';
+async function readEvidence(sha,signal){
+ const streams=['clinical','biomarkers'];
+ const boxes=await Promise.all(streams.map(k=>readRegister(k,sha,signal)));
+ const ids=new Map(), answers=new Map();
+ const pattern=/^(clinical|biomarkers)\/\d{4}-\d{2}-\d{2}-OPR-005-[a-zA-Z0-9][a-zA-Z0-9_-]{0,145}$/;
+ boxes.forEach((box,i)=>{
+  check(Array.isArray(box));
+  for(const m of box){
+   if(typeof m?.report!=='string'||!pattern.test(m.report))continue;
+   check(m.status==='draft'&&m.report.startsWith(streams[i]+'/')&&m.to===streams[1-i]&&!ids.has(m.report));
+   check(m.question===null||typeof m.question==='string'&&m.question.length<=360);
+   if(m.reply_to!==null){
+    check(typeof m.reply_to==='string'&&pattern.test(m.reply_to)&&m.reply_to.startsWith(m.to+'/')&&!answers.has(m.reply_to));
+    check(typeof m.answer==='string'&&m.answer.length>0&&m.answer.length<=600);
+    answers.set(m.reply_to,m);
+   }else check(m.question&&m.answer===null);
+   ids.set(m.report,m);
+  }
+ });
+ const ordered=[];
+ for(const row of ids.values())if(!row.reply_to){
+  for(let m=row;m;m=answers.get(m.report)){check(ordered.length<ids.size);ordered.push(m)}
+ }
+ check(ordered.length===ids.size);return ordered;
+}
+function showProgramme(h){
+ const show=h.id==='HYP-002';$('programme').hidden=!show;
+ if(!show)return;
+ $('plan').href=github+'main/'+bioFolder;
+ $('jump').href='#evidence';
+ $('jump').onclick=ev=>{ev.preventDefault();$('evidence').focus();$('evidence').scrollIntoView()};
+ const section=add($('stream'),'li','','reply');
+ const title=add(section,'h3',t('evidenceTitle'));title.id='evidence';title.tabIndex=-1;
+ if(!bioMessages?.length){add(section,'p',t('unavailable'),'meta');for(const k of ['clinical','biomarkers']){link(section,k==='clinical'?'Clinical Evidence':'Genetics and Biomarkers',github+'main/research/findings/'+k+'/README.md');add(section,'br')}return}
+ const report=id=>github+ref+'/research/findings/'+id+'.md';
+ for(const m of bioMessages){
+  const clinical=m.report.startsWith('clinical/');
+  const a=card(clinical?'hypothesis':'reply','OPR-005 · '+t(m.reply_to?'answerLabel':'promptLabel'),m.report.split('/')[1].slice(0,10),clinical?'Clinical Evidence':'Genetics and Biomarkers');
+  para(a,'',m.answer);para(a,t('question'),m.question);
+  const links=add(a,'div','','links');link(links,t('readEvidence'),report(m.report));if(m.reply_to)link(links,t('goBack'),report(m.reply_to));
+ }
+}
 function render(){
  const code=languages[lang];document.documentElement.lang=code;
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
@@ -305,6 +360,7 @@ function render(){
  }
  const waiting=cs.filter(c=>c.assessment!=='withdrawn'&&!replies.some(e=>e.reply_to===c.id));
  if(waiting.length)add(add($('stream'),'li','','reply'),'p',t('wait')+' · '+waiting.map(c=>c.id).join(', '),'wait');
+ showProgramme(h);
 }
 function statusText(){
  const saved=stamp?.toLocaleString(['en-GB','it','es'][lang],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})||date('2026-12-17');
@@ -316,7 +372,8 @@ async function request(url,signal){
  check(r.ok);return r.json();
 }
 async function readRegister(kind,sha,signal){
- const file='research/'+kind+'/register.json';
+ const evidence=kind==='clinical'||kind==='biomarkers';
+ const file=evidence?'research/findings/'+kind+'/dialogue/messages.json':'research/'+kind+'/register.json';
  let obj;
  try{obj=await request('https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+file,signal)}
  catch{
@@ -324,7 +381,7 @@ async function readRegister(kind,sha,signal){
   check(blob.encoding==='base64'&&blob.size<3500000);
   obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0))));
  }
- check(obj.version==='1.0');return obj[kind];
+ check(obj.version==='1.0');return obj[evidence?'messages':kind];
 }
 async function refresh(){
  if($('refresh').disabled)return;
@@ -336,12 +393,13 @@ async function refresh(){
    const result=await request(api+'/git/ref/heads/main',ctrl.signal);
    check(shaOK(result.object.sha));sha=result.object.sha;
   }catch{sha='main'}
-  const [hypotheses,challenges]=await Promise.all(['hypotheses','challenges'].map(k=>readRegister(k,sha,ctrl.signal)));
+  const [hypotheses,challenges,messages]=await Promise.all([readRegister('hypotheses',sha,ctrl.signal),readRegister('challenges',sha,ctrl.signal),readEvidence(sha,ctrl.signal).catch(()=>null)]);
   const next=validate({hypotheses,challenges});
-  const changed=JSON.stringify(next)!==JSON.stringify(data)||sha!==ref;
+  const changed=JSON.stringify(next)!==JSON.stringify(data)||sha!==ref||JSON.stringify(messages)!==JSON.stringify(bioMessages);
+  bioMessages=messages;
   data=next;ref=sha;phase='ok';stamp=new Date();
   if(changed)render();else statusText();
- }catch{phase='stale';statusText()}
+ }catch{phase='stale';statusText();link($('status'),' · OPR-005 · '+t('readPlan'),github+'main/'+bioFolder)}
  finally{clearTimeout(timer);$('refresh').disabled=false}
 }
 $('language').onchange=e=>{
