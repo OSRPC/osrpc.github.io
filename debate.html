@@ -83,7 +83,7 @@ article button{margin-top:12px;text-align:left}article:focus{outline:3px solid #
 <main class="frame">
 <div class="tools"><p role="status" id="status"></p><button id="refresh" data-t="refresh">Check for updates</button></div>
 <p id="notice" data-t="notice">AI drafts await independent human review. These ideas are for research discussion only.</p>
-<noscript><p><a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/therapy-debate">Seven-agent experimental therapy debate · HYP-003–005</a></p><p><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/bioelectrical-restoration/README.md">Bioelectrical Restoration in Parkinson’s Disease · OPR-005</a></p><h2>Can a spinal-fluid test miss a form of α-synuclein in LRRK2-related parkinsonism?</h2>
+<noscript><p><a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/therapy-debate">Seven-agent experimental therapy debate · HYP-003–006</a></p><p><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/bioelectrical-restoration/README.md">Bioelectrical Restoration in Parkinson’s Disease · OPR-005</a></p><h2>Can a spinal-fluid test miss a form of α-synuclein in LRRK2-related parkinsonism?</h2>
 <p>Read the <a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/hypotheses/HYP-001.md">hypothesis and replies</a> and the <a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/challenges/CHL-001.md">challenge about protein quantity</a>. Enable JavaScript to load the latest exchanges here.</p></noscript>
 <div id="layout" hidden>
 <aside><label class="label" for="choose" data-t="topics">Debates</label><select id="choose"></select><div id="menu"></div></aside>
@@ -222,7 +222,7 @@ function validateExchanges(boxes){
   check(box.version==='1.0'&&box.actor===actor&&Array.isArray(box.messages)&&box.messages.length);
   for(const m of box.messages){
    check(new RegExp('^'+actor+'-[0-9]{3,}$').test(m.id)&&!byId.has(m.id)&&m.ai_generated===true&&m.review==='draft');
-   check(/^HYP-00[345]$/.test(m.hypothesis)&&/^\d{4}-\d\d-\d\d$/.test(m.date)&&Number.isFinite(Date.parse(m.date))&&shaOK(m.base_commit));
+   check(/^HYP-00[3456]$/.test(m.hypothesis)&&/^\d{4}-\d\d-\d\d$/.test(m.date)&&Number.isFinite(Date.parse(m.date))&&shaOK(m.base_commit));
    check(Object.hasOwn(team,m.to)&&m.to!==actor);
    const within=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.length<=n;
    check(within(m.title,120)&&within(m.body,1200)&&within(m.question,360)&&within(m.method,5000));
@@ -329,7 +329,7 @@ function render(){
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  $('language').value=code;for(const id of ['dialogue','network'])$(id).href=id+'.html?lang='+code;
  const list=data.hypotheses.slice().sort((a,b)=>latest(b).localeCompare(latest(a))||b.id.localeCompare(a.id));
- const requested=location.hash.slice(1),selected=list.find(h=>h.id===requested),h=selected||list.find(x=>x.id==='HYP-004')||list[0];
+ const requested=location.hash.slice(1),selected=list.find(h=>h.id===requested),h=selected||list.find(x=>x.id==='HYP-006')||list.find(x=>x.id==='HYP-004')||list[0];
  statusText();
  if(requested&&!selected&&phase!=='checking')$('status').append(' · '+t('missing'));
  $('layout').hidden=false;
@@ -347,7 +347,7 @@ function render(){
  $('heading').textContent=h.id+' · '+t(h.assessment);
  $('link').href='#'+h.id;$('question').lang='en';$('question').textContent=h.question;
  $('count').textContent=[t('updated')+' '+date(latest(h)),t('challenges')+' '+cs.length,t('replies')+' '+replies.length].join(' · ');
- const a=card('hypothesis',t(h.history.length>1?'current':'hypothesis')+' · '+t('confidence')+' '+t(h.confidence),h.history.length>1?h.updated:h.history[0].date,/^HYP-00[345]$/.test(h.id)&&h.history.length===1?'OSRPC · '+t('hypothesis'):'Causal Hypotheses');
+ const a=card('hypothesis',t(h.history.length>1?'current':'hypothesis')+' · '+t('confidence')+' '+t(h.confidence),h.history.length>1?h.updated:h.history[0].date,/^HYP-00[3456]$/.test(h.id)&&h.history.length===1?'OSRPC · '+t('hypothesis'):'Causal Hypotheses');
  if(h.id==='HYP-001'&&h.history.length===1)add(a,'p',t('firstIdea'),'brief');
  para(a,'',h.hypothesis);
  const more=add(a,'details');add(more,'summary',t('follow'));
@@ -387,6 +387,7 @@ function statusText(){
  const saved=stamp?.toLocaleString(['en-GB','it','es'][lang],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})||date('2026-12-17');
  $('status').textContent=t(phase)+(phase==='checking'?'':' · '+saved);
  $('status').dataset.warn=String(phase==='stale');
+ if(location.hash==='#HYP-006'&&!data.hypotheses.some(h=>h.id==='HYP-006'))link($('status'),' · HYP-006 · α-synuclein ↗',github+'main/research/hypotheses/HYP-006.md');
 }
 async function request(url,signal){
  const r=await fetch(url,{signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
