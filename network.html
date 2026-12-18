@@ -139,8 +139,8 @@ footer a{color:var(--mint)}
 <div class="bottom">
 <article><h2 data-t="teams">Research groups and developers</h2><p data-t="methods">Use our open question feed or run the read-only MCP tools on your own computer. A public listing is optional and requires a manual check.</p>
 <a data-t="register" href="https://github.com/OSRPC/open-parkinsons-research/issues/new?template=partner-registration.yml">Request a listing ↗</a></article>
-<article><h2 data-t="community">Patients and care partners</h2><p data-t="priorities">Which change would matter in daily life? Propose a general research question without sharing your medical history or contact details.</p>
-<a data-t="suggest" href="https://github.com/OSRPC/open-parkinsons-research/discussions/categories/patient-proposals">Suggest a question ↗</a></article>
+<article><h2 data-t="community">Patients and care partners</h2><p data-t="priorities">Share a daily experience, comment or question privately. No name, email or account needed. Leave out identifying details.</p>
+<a rel="noreferrer" href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share" data-t="suggest">Write privately</a></article>
 </div>
 </main>
 <footer><div class="frame"><p data-t="footer">Open pilot · 16 December 2026 · Research only. No medical advice or patient enrolment.</p><a data-t="guide" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network">Methods and software ↗</a><a href="https://osrpc.github.io/">OSRPC ↗</a></div></footer>
@@ -179,8 +179,8 @@ teams:['Research groups and developers','Gruppi di ricerca e sviluppatori','Grup
 methods:['Use our open question feed or run the read-only MCP tools on your own computer. A public listing is optional and requires a manual check.','Usa l’elenco delle domande o gli strumenti MCP in sola lettura sul tuo computer. La registrazione pubblica è facoltativa e richiede una verifica manuale.','Utiliza la lista de preguntas o las herramientas MCP de solo lectura en tu equipo. La inscripción pública es opcional y requiere una verificación manual.'],
 register:['Request a listing ↗','Richiedi l’iscrizione ↗','Solicitar inscripción ↗'],
 community:['Patients and care partners','Persone con Parkinson e caregiver','Personas con párkinson y cuidadores'],
-priorities:['Which change would matter in daily life? Propose a general research question without sharing your medical history or contact details.','Quale cambiamento conta nella vita quotidiana? Proponi una domanda generale di ricerca senza condividere dati clinici o recapiti.','¿Qué cambio importaría en la vida cotidiana? Propón una pregunta general de investigación sin compartir datos médicos ni de contacto.'],
-suggest:['Suggest a question ↗','Proponi una domanda ↗','Proponer una pregunta ↗'],
+priorities:["Share a daily experience, comment or question privately. No name, email or account needed. Leave out identifying details.","Racconta un’esperienza o invia un commento o una domanda in privato. Non servono nome, email o account. Evita dettagli identificativi.","Comparte una experiencia, un comentario o una pregunta en privado. No hace falta nombre, correo ni cuenta. Evita datos que identifiquen a alguien."],
+suggest:["Write privately","Scrivi in privato","Escribir en privado"],
 footer:['Open pilot · 16 December 2026 · Research only. No medical advice or patient enrolment.','Progetto pilota · 16 dicembre 2026 · Solo ricerca. Nessun consiglio medico o arruolamento.','Proyecto piloto · 16 de diciembre de 2026 · Solo investigación. Sin asesoramiento médico ni inscripción de pacientes.'],
 guide:['Methods and software ↗','Metodi e software ↗','Métodos y software ↗'],
 copied:['Brief copied with the original source links.','Istruzioni copiate. Il tuo assistente può iniziare dalle fonti.','Instrucciones copiadas. Tu asistente puede empezar por las fuentes.'],
@@ -201,7 +201,7 @@ const topicNodes=cards.map((c,i)=>{
 });
 function show(){
   const card=cards[active];
-  document.documentElement.lang=langs[lang];
+  document.documentElement.lang=langs[lang];document.querySelector('[data-t="suggest"]').href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share?lang="+langs[lang];
   document.title=card.title[lang]+' | OSRPC '+t('network');
   byId('language').value=langs[lang];
   byId('debate').href='debate.html?lang='+langs[lang];
