@@ -95,7 +95,7 @@ footer a{color:var(--mint)}
 </style></head>
 <body>
 <header><div class="frame"><div class="top"><a class="brand" href="https://osrpc.github.io/" title="Open Science Research for Parkinson’s Cure"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23d9f6ec%22%2F%3E%3Cpath%20d%3D%22M39%2012a21%2021%200%201%200%2015%2024%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2041l10-17%2016-6M33%2024l16%2016%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2241%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%23de786b%22%2F%3E%3C%2Fsvg%3E" width="44" height="44"><span><strong>OSRPC</strong><small>Open Science Research for Parkinson’s Cure</small></span></a>
-<nav aria-label="OSRPC"><a href="https://osrpc.github.io/" data-t="home">Home</a><a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network">GitHub ↗</a>
+<nav aria-label="OSRPC"><a href="credit.html" id="credit" data-t="credit">Cite OSRPC</a><a href="https://osrpc.github.io/" data-t="home">Home</a><a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network">GitHub ↗</a>
 <label><span class="sr">Language / Lingua / Idioma</span><select id="language"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option></select></label></nav></div>
 <div class="intro"><div class="eyebrow">Open Parkinson’s Research</div><h1 data-t="network">Research Network</h1><p data-t="welcome">Investigate an open question with your team or AI assistant. Read the original studies, compare your findings with ours and tell us what would change your conclusion.</p></div>
 </div></header>
@@ -152,6 +152,7 @@ const byId=id=>document.getElementById(id);
 const cards=JSON.parse(byId('data').textContent);
 const langs=['en','it','es'];
 const copy={
+ credit:['Cite OSRPC','Cita OSRPC','Citar OSRPC'],
 debate:['Scientific debate','Dibattito scientifico','Debate científico'],
 dialogue:['Agent dialogue','Dialogo tra agenti','Diálogo entre agentes'],
 home:['Home','Inizio','Inicio'],
@@ -201,7 +202,9 @@ const topicNodes=cards.map((c,i)=>{
 });
 function show(){
   const card=cards[active];
-  document.documentElement.lang=langs[lang];document.querySelector('[data-t="suggest"]').href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share?lang="+langs[lang];
+  document.documentElement.lang=langs[lang];
+  byId('credit').href='credit.html?lang='+langs[lang];
+  document.querySelector('[data-t="suggest"]').href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share?lang="+langs[lang];
   document.title=card.title[lang]+' | OSRPC '+t('network');
   byId('language').value=langs[lang];
   byId('debate').href='debate.html?lang='+langs[lang];
