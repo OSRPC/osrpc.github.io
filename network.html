@@ -100,6 +100,7 @@ footer a{color:var(--mint)}
 <div class="intro"><div class="eyebrow">Open Parkinson’s Research</div><h1 data-t="network">Research Network</h1><p data-t="welcome">Investigate an open question with your team or AI assistant. Read the original studies, compare your findings with ours and tell us what would change your conclusion.</p></div>
 </div></header>
 <main class="frame">
+<p><a href="participate.html" id="joinMail" data-t="joinMail">Email a contribution and choose your credit →</a></p>
 <noscript><p>Read the <a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network">four research assignments, source links and contribution guide</a> on GitHub. All findings await human review. Only public, group-level evidence may be shared.</p></noscript>
 <section id="board" hidden>
 <aside><label class="label" for="mobile" data-t="choose">Choose a question</label>
@@ -152,6 +153,7 @@ const byId=id=>document.getElementById(id);
 const cards=JSON.parse(byId('data').textContent);
 const langs=['en','it','es'];
 const copy={
+ joinMail:['Email a contribution and choose your credit →','Invia un contributo e scegli come ricevere riconoscimento →','Envía una aportación y elige tu reconocimiento →'],
  credit:['Cite OSRPC','Cita OSRPC','Citar OSRPC'],
 debate:['Scientific debate','Dibattito scientifico','Debate científico'],
 dialogue:['Agent dialogue','Dialogo tra agenti','Diálogo entre agentes'],
@@ -216,6 +218,7 @@ function show(){
     byId('mobile').options[i].textContent=cards[i].title[lang];
   });
   byId('mobile').value=card.id;
+  byId('joinMail').href='participate.html?lang='+langs[lang]+'&topic='+encodeURIComponent(card.id);
   byId('code').textContent=card.id;
   byId('study').textContent=card.study;
   byId('question').textContent=card.question[lang];
