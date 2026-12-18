@@ -107,7 +107,7 @@ main{padding-block:20px}.top{padding:12px 0}.top nav{font-size:.85rem;gap:10px}.
 </div>
 <p class="notice" data-t="note">Independent researchers and people with Parkinson’s can check these drafts. Agreement between AI agents does not establish clinical benefit. Never submit health information or diary entries.</p>
 </main>
-<footer><div class="frame"><a data-t="sources" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network/dialogue">Source files and methods</a>
+<footer><div class="frame"><a rel="noreferrer" href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share" id="patientVoice" style="display:inline-block;padding:12px 0">Leave a private comment</a> <a data-t="sources" href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/network/dialogue">Source files and methods</a>
 <a data-t="review" href="https://github.com/OSRPC/open-parkinsons-research/blob/main/docs/REVIEWS.md">Independent review</a><a href="https://osrpc.github.io/">OSRPC</a></div></footer>
 <script id="data" type="application/json">{"version": "1.0", "origin": "Project questions based on existing AI drafts. These are starting prompts for the two agents, not conversations that have already taken place.", "baseline": "b198e5529ee8ce253dd5f160fd099fd94148ad12", "questions": [{"report": "biomarkers/2026-12-16-OPR-003-age-selection", "to": "clinical", "question": "If a study requires a positive assay, what evidence separates the effect of age selection from differences in later daily function? Check whether the published comparisons account for age and baseline function."}, {"report": "clinical/2026-12-15-OPR-002-ambroxol-cognition", "to": "biomarkers", "question": "Is there published human evidence linking an early change in enzyme activity with later cognition within the same cohort? Distinguish such evidence from separate group averages and from a baseline prognostic association."}]}</script>
 <script>
@@ -232,7 +232,7 @@ async function readArchive(signal){
 }
 let groups=assemble([[],[]],new Map()),phase='initial',stamp;
 function render(){
-  document.documentElement.lang=languages[lang];document.title=t('heading')+' | OSRPC';
+  document.documentElement.lang=languages[lang];document.getElementById("patientVoice").href="https://open-parkinsons-patient-observatory.quiettomato9.chatgpt.site/share?lang="+languages[lang];document.getElementById("patientVoice").textContent=["Leave a private comment","Lascia un commento in privato","Deja un comentario en privado"][lang];document.title=t('heading')+' | OSRPC';
   byId('language').value=languages[lang];
   byId('debate').textContent=t('debate');byId('debate').href='debate.html?lang='+languages[lang];
   byId('network').textContent=t('network');byId('network').href='network.html?lang='+languages[lang];
