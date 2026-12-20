@@ -31,7 +31,7 @@
   };
   var script = document.createElement('script');
   script.async = true;
-  script.src = 'https://gc.zgo.at/count.js';
+  script.src = '/osrpc-goatcounter.js';
   script.referrerPolicy = 'no-referrer';
   script.setAttribute('data-goatcounter', 'https://osrpc.goatcounter.com/count');
   document.head.appendChild(script);
