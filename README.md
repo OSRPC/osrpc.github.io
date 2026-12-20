@@ -22,3 +22,7 @@ See `privacy.html` for collection details and scope.
 When adding a page, include `<script defer src="/analytics.js"></script>`, add the
 public path to the allowlist in `analytics.js`, and link to `/privacy.html`.
 
+
+## Research library
+
+`library.html` provides the English resource directory, GEO dataset discovery and publication metadata search. `library.js` retrieves only the pinned public snapshot from the OSRPC research repository (`f2a8ce382f65d8369b8684a4e74b31bb49089cc8`); it does not fetch participant records or full-text articles. Publication shards are gzip-compressed JSON and use browser DecompressionStream. Browsers without it retain provider and download links. Update the source revision, visible counts and retrieval notes together when refreshing the catalogue. Search terms are filtered locally and never sent to visitor analytics.

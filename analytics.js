@@ -11,7 +11,7 @@
   // Send only known public page paths, never query strings or fragments.
   var paths = ['/', '/index.html', '/credit.html', '/daily-02.html',
     '/debate.html', '/dialogue.html', '/integrity.html', '/network.html',
-    '/participate.html', '/privacy.html'];
+    '/participate.html', '/privacy.html', '/library.html'];
   var path = window.location.pathname;
   if (paths.indexOf(path) === -1) return;
   if (path === '/index.html') path = '/';
