@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), results=$('results'), status=$('status'
 const elements={search:$('search'),category:$('category'),access:$('access'),year:$('year')};
 let mode='resources', page=0, matched=[], data=[], manifest=null, loading=false, generation=0;
 const cache=new Map(), pageSize=24;
-const dataRoot='https://raw.githubusercontent.com/OSRPC/open-parkinsons-research/f2a8ce382f65d8369b8684a4e74b31bb49089cc8/evidence/';
+const dataRoot='https://raw.githubusercontent.com/OSRPC/open-parkinsons-research/82b8c631f70358d863aac52bc5950b31e22d6d02/evidence/';
 function dataURL(path){
  const file=path.replace(/^library-data\//,'');
  if(file==='resources.json')return dataRoot+'resources/catalogue.json';
