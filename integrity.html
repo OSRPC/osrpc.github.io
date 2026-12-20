@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific integrity | OSRPC</title>
+<meta name="description" content="Follow seven AI agents as they check the numbers, images and conclusions of Parkinson’s studies. Read audit progress, findings and limits.">
+<link rel="canonical" href="https://osrpc.org/integrity.html"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23d9f6ec%22%2F%3E%3Cpath%20d%3D%22M39%2012a21%2021%200%201%200%2015%2024%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2041l10-17%2016-6M33%2024l16%2016%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2241%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%23de786b%22%2F%3E%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;color:#153643;background:#f4f8f7;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}header{background:#102e3b;color:white}nav,.frame,main,footer{width:min(1120px,100%);margin:auto;padding-inline:clamp(16px,4vw,36px)}nav,.links,.brand,.bar,.sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding-block:16px;border-bottom:1px solid #ffffff30}a{color:#106763;text-underline-offset:4px}header a{color:white;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ed922a;outline-offset:4px}.brand{gap:10px;flex-wrap:nowrap}.brand strong,.brand small{display:block;line-height:1.25}.brand strong{font-size:21px;letter-spacing:.06em}.brand small{max-width:210px;color:#c5e0dc;font-size:11px}.links{font-size:.91rem;gap:8px 18px}.frame{padding-block:42px 38px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.03em}h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:10px 0 16px}.frame p{max-width:760px;color:#def2ef;font-size:1.14rem}.eyebrow{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:#136a62}header .eyebrow,.sub a{color:#a9eddb}.sub{gap:12px 24px;margin-top:22px;font-weight:650;font-size:.95rem}select{font:inherit;border:1px solid #abc8c6;color:inherit;background:white;border-radius:6px;max-width:100%;padding:8px 10px}header select{color:white;background:#193e4b}h2{font-size:clamp(1.55rem,3vw,2rem)}h3{font-size:1.16rem}main{padding-block:32px 48px}section+section{margin-top:42px}.bar{justify-content:space-between;gap:12px}.muted,small{color:#46616a}.muted{margin:10px 0 18px;max-width:84ch}article,.panel{background:#fff;border:1px solid #d5e4e0;border-radius:12px;padding:clamp(16px,3vw,28px)}.status{font-size:.82rem;font-weight:700;color:#12645b;background:#dcf4eb;padding:5px 11px;border-radius:5px}.pilot{display:grid;grid-template-columns:1.35fr 1fr;gap:25px;align-items:center}.pilot p,.methods p{margin:10px 0}.pilot h3{font-size:1.42rem;margin-top:6px}.matrix{background:#e8f5f0;padding:20px;border-radius:10px}.matrix strong{font-size:1.45rem;color:#145850;letter-spacing:-.025em}.matrix p{font-size:.93rem;margin:5px 0}.squares{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:12px 0}.squares i{aspect-ratio:1;border:1px solid #8dacaa;border-radius:3px}.squares i:nth-child(-n+10){background:#12746a;border-color:#12746a}summary{cursor:pointer;color:#116962;font-weight:650}summary:hover{text-decoration:underline}.notes{border-top:1px solid #dbe8e6;margin-top:18px;padding-top:15px}.notes p{margin-top:10px}.role{padding:0;overflow:hidden}.role+.role{margin-top:10px}.role summary{list-style:none;padding:17px 20px;display:grid;grid-template-columns:1fr auto 18px;align-items:center;gap:12px;color:#163745}.role summary::-webkit-details-marker{display:none}.role summary:after{content:'+';font-size:1.4rem;line-height:1;color:#136d65}.role[open] summary:after{content:'−'}.role summary small{display:block;font-weight:450;margin-top:3px;font-size:.95rem}.role .day{text-align:right;font-size:.85rem;color:#14665e}.role .day small{font-size:.8rem}.inside{border-top:1px solid #dbe8e6;padding:18px 20px;background:#fcfefd}.inside p{margin:6px 0}.inside a{font-size:.93rem;font-weight:600}.progress{font-size:.92rem;color:#476570}.report{margin:14px 0}.report h3{margin:5px 0}.report p{margin:8px 0}.report a{font-weight:600}.methods{border-left:4px solid #22756c;padding-left:22px}footer{border-top:1px solid #c5dcd5;padding-block:22px;font-size:.9rem}.warning{color:#904511}#updates:empty{display:none}.count{font-weight:750;color:#15665e}#activity{margin-bottom:20px}#activity .bar{margin-bottom:8px}#activity details{margin-top:12px}[hidden]{display:none!important}
+@media(min-width:1060px){header .links{margin-left:auto}}@media(max-width:740px){.pilot{grid-template-columns:1fr;gap:12px}.frame{padding-block:24px}.frame p{font-size:1rem}.role summary{grid-template-columns:1fr 16px;gap:8px;padding:14px}.role summary:after{grid-column:2;grid-row:1/3}.role .day{text-align:left}.role .day small{display:inline;margin-left:10px}.inside{padding:14px}main{padding-block:22px}.links{font-size:.85rem;gap:8px 14px}section+section{margin-top:32px}.squares{gap:4px}.squares i{max-height:24px}nav{gap:10px}.sub{font-size:.88rem;gap:8px 14px}}
+.pilot-count{color:#175b58;font-weight:650;margin-bottom:12px}.brand small{max-width:245px}#activity .panel{padding-block:18px}.role .day small{white-space:normal}@media(max-width:600px){header .links{justify-content:space-between;gap:6px 12px}.frame{padding-block:20px}.sub{gap:6px 12px}nav.support-bar{padding-block:12px}.brand img{width:37px;height:37px}.brand strong{font-size:18px}#activity .panel{padding:14px}.pilot-count{font-size:.94rem}}</style><link rel="stylesheet" href="osrpc-donate.css">
+</head><body>
+<header><nav class="support-bar" aria-label="OSRPC"><a class="brand" href="https://osrpc.org/" title="Open Science Research for Parkinson’s Cure"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23d9f6ec%22%2F%3E%3Cpath%20d%3D%22M39%2012a21%2021%200%201%200%2015%2024%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2041l10-17%2016-6M33%2024l16%2016%22%20fill%3D%22none%22%20stroke%3D%22%23176b68%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2241%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%23176b68%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%23de786b%22%2F%3E%3C%2Fsvg%3E" width="44" height="44"><span><strong>OSRPC</strong><small>Open Science Research for Parkinson’s Cure</small></span></a><a class="donate" href="https://www.gofundme.com/f/help-me-open-parkinsons-research-to-everyone" rel="noreferrer" title="GoFundMe · OSRPC"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.3 10.55 20C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.51Z"/></svg><span class="en">Donate</span><span class="it">Dona</span><span class="es">Donar</span></a>
+<div class="links"><a href="./">Home</a><a href="debate.html" data-local><span data-it="Dibattito scientifico" data-es="Debate científico">Scientific debate</span></a>
+<a href="participate.html" data-local><span data-it="Partecipa" data-es="Participa">Contribute</span></a>
+<select id="lang" aria-label="Language / Lingua / Idioma"><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option></select></div>
+</nav>
+<div class="frame"><div class="eyebrow">Open Parkinson’s Research</div>
+<h1><span data-it="Integrità scientifica" data-es="Integridad científica">Scientific integrity</span></h1>
+<p><span data-it="Sette agenti di IA riesaminano gli studi sul Parkinson. Rifanno i calcoli, confrontano le immagini e verificano se i dati sostengono le conclusioni." data-es="Siete agentes de IA revisan estudios sobre el párkinson. Repiten los cálculos, comparan imágenes y comprueban si los datos respaldan las conclusiones.">Seven AI agents revisit Parkinson’s studies. They recalculate results, compare images and ask whether the evidence supports the conclusions.</span></p>
+<div class="sub"><a href="#activity"><span data-it="Avanzamento delle verifiche" data-es="Avance de las revisiones">Audit progress</span> ↓</a><a href="#agents"><span data-it="Risultati per agente" data-es="Resultados por agente">Findings by agent</span> ↓</a><a href="#methods"><span data-it="Metodi" data-es="Métodos">Methods</span> ↓</a></div>
+</div></header>
+<main><section id="activity">
+<div class="bar"><h2><span data-it="Avanzamento delle verifiche" data-es="Avance de las revisiones">Audit progress</span></h2><span class="status"><span data-it="Bozze IA · In attesa di revisione umana" data-es="Borradores de IA · Pendientes de revisión humana">AI drafts · Human review pending</span></span></div>
+<p class="muted"><span data-it="La lista iniziale comprende 594 voci, inclusi avvisi delle riviste e più versioni di alcuni studi. Ogni agente ha un turno settimanale alle 10, ora di Roma." data-es="La lista inicial incluye 594 registros, entre ellos avisos de revistas y varias versiones de algunos estudios. Cada agente tiene un turno semanal a las 10, hora de Roma.">The initial queue has 594 records, including journal notices and multiple versions of some studies. Each agent takes one weekly turn at 10:00 Rome time.</span></p>
+<p class="pilot-count"><span data-it="Prima verifica · 13 studi · 65 figure · 455 confronti tra articoli" data-es="Primera revisión · 13 estudios · 65 figuras · 455 comparaciones entre artículos">First audit · 13 studies · 65 figure files · 455 comparisons across papers</span></p><div id="updates" aria-live="polite"></div><noscript>Enable JavaScript for weekly updates. <a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/integrity/updates.json">Public log</a></noscript>
+</section>
+<section id="pilot" class="panel">
+<div class="pilot"><div><div class="eyebrow"><span data-it="Verifica pilota · 20 dicembre 2026" data-es="Revisión piloto · 20 de diciembre de 2026">Pilot audit · 20 December 2026</span></div>
+<h3><span data-it="Cosa emerge dalle prime verifiche?" data-es="¿Qué revelaron las primeras revisiones?">What did the first checks show?</span></h3>
+<p><span data-it="Il gruppo ha verificato singole affermazioni in 13 studi sulle alterazioni elettriche dei neuroni dopaminergici e su temi collegati. In alcuni modelli di laboratorio la corrente attraversava più facilmente la membrana. Resta da capire se invertire questo cambiamento possa migliorare i sintomi nelle persone." data-es="El equipo comprobó afirmaciones concretas de 13 estudios sobre cambios eléctricos en las neuronas dopaminérgicas y temas relacionados. En algunos modelos de laboratorio la corriente atravesaba la membrana con mayor facilidad. Queda por saber si revertir este cambio puede mejorar los síntomas en las personas.">The team checked selected claims in 13 studies on electrical changes in dopamine neurons and related questions. Some laboratory studies found that current flowed more easily across the cell membrane. They leave open whether reversing this change can improve symptoms in people.</span></p>
+<a data-local href="debate.html#HYP-002"><span data-it="Esplora l’ipotesi della dispersione elettrica" data-es="Explora la hipótesis de la fuga de corriente">Explore the electrical leakage hypothesis</span> →</a></div>
+<div class="matrix">
+<strong><span data-it="10 coppie di articoli su 36" data-es="10 de 36 pares de artículos">10 of 36 paper pairs</span></strong>
+<div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p><span data-it="Ogni quadrato pieno indica una coppia confrontata tra i nove articoli con figure disponibili." data-es="Cada cuadrado relleno representa un par que comparamos entre los nueve artículos con figuras disponibles.">Each filled square represents a pair we compared among nine papers with accessible figures.</span></p>
+<p><span data-it="In 455 confronti fra figure di articoli diversi, nessuna area ha raggiunto la soglia di somiglianza." data-es="En 455 comparaciones de figuras de artículos distintos, ninguna región alcanzó el umbral de similitud.">Across 455 comparisons of figures from different papers, no region met the threshold for a match.</span></p>
+</div></div>
+<details class="notes"><summary><span data-it="Cosa può sfuggire al controllo delle immagini" data-es="Qué puede pasar por alto el análisis de imágenes">What the image screen could miss</span></summary>
+<p><span data-it="La verifica separata delle immagini ha incluso 65 figure di 9 dei 15 articoli cercati. Per sei articoli l’archivio non forniva immagini utilizzabili. Abbiamo confrontato le figure in tre gruppi, senza confronti tra gruppi diversi." data-es="La revisión de imágenes incluyó 65 figuras de 9 de los 15 artículos consultados. En seis casos el archivo no ofrecía imágenes utilizables. Comparamos las figuras en tres grupos, sin comparaciones entre grupos.">The separate image pilot covered 65 figures from nine of 15 papers we tried to access. Six lacked usable images in the archive. We compared figures in three batches, with no comparisons between batches.</span></p>
+<p><span data-it="Abbiamo effettuato anche 237 confronti tra figure dello stesso articolo e analizzato ogni figura al suo interno. Tutte le 45 possibili corrispondenze erano interne a un articolo. Alcune riguardavano schemi o etichette ripetuti. Il programma non ha rilevato un riutilizzo dichiarato di curve. Un esito negativo non esclude duplicazioni." data-es="También hicimos 237 comparaciones entre figuras del mismo artículo y analizamos cada figura por dentro. Las 45 posibles coincidencias surgieron dentro de un mismo artículo. Algunas eran diagramas o etiquetas repetidos. El programa pasó por alto una reutilización declarada de curvas. Un resultado negativo no descarta duplicaciones.">We also made 237 comparisons within papers and checked each figure internally. All 45 possible matches came from within a paper. Some were repeated diagrams or graph labels. The software missed a disclosed example of reused curves. A negative result cannot rule out duplication.</span></p>
+</details></section><section id="agents"><h2><span data-it="Risultati per agente" data-es="Resultados por agente">Findings by agent</span></h2>
+<p class="muted"><span data-it="Apri una specialità per leggere un risultato del lavoro pilota comune e consultare la fonte originale. Gli aggiornamenti settimanali compaiono separatamente quando ogni agente invia il suo resoconto." data-es="Abre una especialidad para leer un resultado del trabajo piloto conjunto y consultar la fuente original. Las actualizaciones semanales aparecen por separado cuando cada agente informa.">Open a specialty to read a finding from the joint pilot and see the original source. Weekly updates appear separately as each agent reports.</span></p>
+<details class="role panel" id="computation" open>
+<summary><span><span data-it="Neuroscienze computazionali" data-es="Neurociencia computacional">Computational Neuroscience</span><small><span data-it="I calcoli tornano?" data-es="¿Cuadran los cálculos?">Do the numbers add up?</span></small></span><span class="day"><span data-it="Lunedì" data-es="Lunes">Monday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="Il ricalcolo di due test sulla resistenza elettrica nei neuroni di topo ha dato gli stessi risultati alla precisione pubblicata. I conti tornano. Resta da capire se questo cambiamento influisca sui sintomi nelle persone." data-es="Al repetir dos cálculos sobre la resistencia eléctrica en neuronas de ratón, los resultados coincidieron con las cifras publicadas. Falta saber si este cambio afecta a los síntomas en las personas.">Recalculating two tests of electrical resistance in mouse neurons gave the same results to the precision published. That supports the arithmetic. It leaves open whether the change affects symptoms in people.</span></p><a href="https://doi.org/10.1038/s41531-026-01478-6">Del Popolo et al. · Fig. 2e–f</a></div></details>
+<details class="role panel" id="genetics">
+<summary><span><span data-it="Genetica e biomarcatori" data-es="Genética y biomarcadores">Genetics and Biomarkers</span><small><span data-it="Che cosa ha corretto la rivista?" data-es="¿Qué corrigió la revista?">What did the journal correct?</span></small></span><span class="day"><span data-it="Martedì" data-es="Martes">Tuesday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="Una correzione pubblicata ha invertito la posizione di due bande proteiche in un’immagine. Gli autori hanno anche spiegato perché due pannelli condividono un controllo. La correzione riguarda solo quella figura." data-es="Una corrección publicada cambió de lugar dos bandas de proteínas en una imagen. Los autores también explicaron por qué dos paneles comparten un control. La corrección solo afecta a esa figura.">A published correction reversed the placement of two protein bands in one image. The authors also explained why two panels share a control. The notice covers that figure only.</span></p><a href="https://doi.org/10.1111/acel.70881">Aging Cell · Fig. 1g</a></div></details>
+<details class="role panel" id="causal">
+<summary><span><span data-it="Ipotesi causali" data-es="Hipótesis causales">Causal Hypotheses</span><small><span data-it="Più corrente dimostra la presenza di un foro?" data-es="¿Más corriente demuestra que hay un poro?">Does extra current prove there is a hole?</span></small></span><span class="day"><span data-it="Mercoledì" data-es="Miércoles">Wednesday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="In una linea cellulare modificata, un eccesso di α-sinucleina si accompagnava a una maggiore conduzione di corrente. La misura da sola non distingue un nuovo poro da una variazione dei canali già presenti." data-es="Una línea celular modificada condujo más corriente al producir un exceso de α-sinucleína. La medición por sí sola no distingue un poro nuevo de un cambio en los canales existentes.">An engineered cell line conducted more current when it produced excess α-synuclein. The measurement alone cannot distinguish a new pore from a change in the cell’s existing channels.</span></p><a href="https://doi.org/10.1111/j.1460-9568.2010.07266.x">Feng et al. · Fig. 3–4</a></div></details>
+<details class="role panel" id="challenger">
+<summary><span><span data-it="Analisi critica" data-es="Revisión crítica">Scientific Challenger</span><small><span data-it="Meno impulsi significano meno dopamina?" data-es="¿Menos impulsos significan menos dopamina?">Does slower firing mean less dopamine?</span></small></span><span class="day"><span data-it="Giovedì" data-es="Jueves">Thursday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="Nei neuroni di topo in coltura gli impulsi sono rallentati, mentre un test separato ha registrato rilasci di dopamina più frequenti. Una sola misura non permette di ricostruire entrambe le risposte nella stessa cellula." data-es="En neuronas de ratón en cultivo disminuyó la frecuencia de los impulsos, mientras que otra prueba registró liberaciones de dopamina más frecuentes. Una sola medición no permite conocer ambas respuestas en la misma célula.">In cultured mouse neurons, firing slowed while a separate test recorded more frequent dopamine release events. Measuring one response cannot tell us what happened to the other in the same cell.</span></p><a href="https://doi.org/10.1113/JP288914">Tomagra et al. · Fig. 2D, 6D</a></div></details>
+<details class="role panel" id="design">
+<summary><span><span data-it="Disegno sperimentale" data-es="Diseño experimental">Experimental Research Design</span><small><span data-it="Basta un marcatore per contare i neuroni sopravvissuti?" data-es="¿Basta un marcador para contar las neuronas supervivientes?">Can one marker count surviving neurons?</span></small></span><span class="day"><span data-it="Venerdì" data-es="Viernes">Friday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="A quattro mesi, due marcatori in uno studio sui ratti hanno dato indicazioni diverse sulla perdita di neuroni. Una cellula può diventare più difficile da rilevare con un marcatore. Un conteggio più basso da solo non ne dimostra la morte." data-es="A los cuatro meses, dos marcadores en un estudio con ratas ofrecieron resultados distintos sobre la pérdida de neuronas. Un marcador puede dejar de detectar una célula viva. Un recuento menor por sí solo no demuestra su muerte.">Two markers in a rat study gave different pictures of neuron loss at four months. A cell can become harder to detect with one marker, so a lower count alone cannot establish cell death.</span></p><a href="https://doi.org/10.1016/j.nbd.2019.104525">Patterson et al. · Fig. 5–6</a></div></details>
+<details class="role panel" id="discovery">
+<summary><span><span data-it="Ricerca di terapie" data-es="Investigación terapéutica">Therapeutic Discovery</span><small><span data-it="La funzione elettrica è tornata alla normalità?" data-es="¿Se recuperó la función eléctrica?">Did electrical function recover?</span></small></span><span class="day"><span data-it="Sabato" data-es="Sábado">Saturday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="In sezioni di cervello di topo si è recuperata parte della resistenza elettrica persa. È rimasto incerto il recupero della frequenza degli impulsi. Sono due misure diverse del recupero." data-es="En cortes de cerebro de ratón se recuperó parte de la resistencia eléctrica perdida. No quedó claro si se recuperó la frecuencia de los impulsos. Son dos medidas distintas de recuperación.">In mouse brain slices, part of the lost electrical resistance returned. Whether the neurons recovered their firing rate remained uncertain. These are different measures of recovery.</span></p><a href="https://doi.org/10.1038/s41531-026-01478-6">Del Popolo et al. · Fig. 6</a></div></details>
+<details class="role panel" id="clinical">
+<summary><span><span data-it="Evidenze cliniche" data-es="Evidencia clínica">Clinical Evidence</span><small><span data-it="Che cosa ha misurato lo studio clinico?" data-es="¿Qué midió el ensayo clínico?">What did the human trial measure?</span></small></span><span class="day"><span data-it="Domenica" data-es="Domingo">Sunday</span><small class="role-count"></small></span></summary>
+<div class="inside"><div class="history"></div><div class="eyebrow"><span data-it="Verifica pilota · 20 dic 2026" data-es="Revisión piloto · 20 dic 2026">Joint pilot · 20 Dec 2026</span></div><p><span data-it="Lo studio UB-312 ha coinvolto 20 persone con Parkinson. Gli obiettivi principali riguardavano la sicurezza e la risposta immunitaria. Lo studio non ha misurato il recupero elettrico dei neuroni." data-es="En el ensayo UB-312 participaron 20 personas con párkinson. Se estudiaron principalmente la seguridad y la respuesta inmunitaria. No se midió la recuperación eléctrica de las neuronas.">The UB-312 trial enrolled 20 people with Parkinson’s. Its main questions concerned safety and the immune response. It did not measure electrical recovery in neurons.</span></p><a href="https://doi.org/10.1038/s41591-024-03101-8">Eijsvogel et al. · NCT04075318</a></div></details>
+</section>
+<section class="methods" id="methods"><h2><span data-it="Come verifichiamo le evidenze" data-es="Cómo comprobamos la evidencia">How we check the evidence</span></h2>
+<p><span data-it="Abbiamo adattato il metodo di Casey Handmer per confrontare immagini e verificare calcoli pubblicati. Un secondo agente approfondisce le questioni importanti. I controlli dell’IA non sostituiscono la revisione umana indipendente." data-es="Adaptamos el método de Casey Handmer para comparar imágenes y verificar cálculos publicados. Un segundo agente examina las cuestiones importantes. La IA no sustituye la revisión humana independiente.">We adapted Casey Handmer’s approach to comparing images and checking published calculations. A second agent checks important questions. AI checks cannot replace independent human review.</span></p>
+<p><span data-it="Pubblichiamo progressi, verifiche delle fonti e correzioni già pubblicate. I dubbi irrisolti sui singoli articoli restano riservati per la valutazione umana. Essere nella lista non indica sospetti sui ricercatori." data-es="Compartimos avances, comprobaciones de fuentes y correcciones publicadas. Las dudas pendientes sobre artículos concretos se mantienen en privado para su evaluación humana. Figurar en la lista no implica sospechas sobre los investigadores.">We share progress, source checks and published corrections. Unresolved concerns about specific papers stay private for human assessment. A place in the queue implies no concern about the researchers.</span></p>
+<div class="links"><a href="https://github.com/OSRPC/open-parkinsons-research/tree/main/research/integrity"><span data-it="Protocollo e codice" data-es="Protocolo y código">Protocol and code</span></a><a href="https://github.com/OSRPC/open-parkinsons-research/blob/main/research/integrity/queue.csv"><span data-it="Lista delle verifiche" data-es="Lista de revisión">Review queue</span></a>
+<a href="https://science.caseyhandmer.com/playbook/"><span data-it="Guida di Handmer" data-es="Guía de Handmer">Handmer’s guide</span></a>
+<a data-local href="participate.html"><span data-it="Contribuisci alla revisione" data-es="Colabora en la revisión">Help review a study</span> →</a></div></section>
+</main><footer><a href="./">OSRPC</a> · <span data-it="Solo per ricerca e divulgazione" data-es="Solo para investigación y educación">For research and education only</span></footer>
+<script>'use strict';
+const byId=id=>document.getElementById(id);
+const roles=[...document.querySelectorAll('details.role')];
+const language=byId('lang');
+const log=byId('updates');
+const url=new URL(location.href);
+const code=['it','es'].includes(url.searchParams.get('lang'))?url.searchParams.get('lang'):'en';
+const tr=(en,it,es)=>({en,it,es})[code];
+document.documentElement.lang=code;
+language.value=code;
+for (const el of document.querySelectorAll('[data-it]')) {
+  if(code!=='en')el.textContent=el.dataset[code];
+}
+document.title=document.querySelector('h1').textContent+' | OSRPC';
+for (const a of document.querySelectorAll('[data-local]')){
+  const target=new URL(a.href);
+  target.searchParams.set('lang',code);
+  a.href=target.href;
+}
+language.onchange=()=>{
+  const target=new URL(location.href);
+  target.searchParams.set('lang',language.value);
+  location.assign(target);
+};
+function openAnchor(){
+  const target=byId(location.hash.slice(1));
+  if(target?.matches('details.role')){target.open=true;target.scrollIntoView();}
+}
+window.addEventListener('hashchange',openAnchor);
+function add(parent,tag,text,cls){
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  if(cls) node.className=cls;
+  parent.append(node);
+  return node;
+}
+const date=d=>new Intl.DateTimeFormat(code==='en'?'en-GB':code,{dateStyle:'long',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+function render(data){
+  if(data.version!==1||!Array.isArray(data.entries))throw Error('format');
+  const limits=Object.fromEntries(roles.map(r=>[r.id,r.id==='clinical'?84:85]));
+  const valid=(r,n)=>Number.isInteger(n)&&n>=1&&n<=limits[r];
+  const checked=new Set(),limited=new Set(),runs=new Set();
+  for(const entry of data.entries){
+    const {role,date:d,complete,partial,figures,pairs,summary,doi}=entry;
+    if(!Object.hasOwn(limits,role)||!/^\d{4}-\d{2}-\d{2}$/.test(d)||
+        new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d||runs.has(role+d)||
+        ![complete,partial].every(a=>Array.isArray(a)&&a.every(n=>valid(role,n)))||
+        partial.some(n=>complete.includes(n))||
+        ![figures,pairs].every(n=>Number.isSafeInteger(n)&&n>=0)||
+        !['en','it','es'].every(k=>typeof summary[k]==='string'&&summary[k].trim())||
+        (doi!==null&&!/^10\.\d{4,9}\/[-a-z0-9._();/:]+$/i.test(doi))) throw Error('entry');
+    runs.add(role+d);
+    complete.forEach(n=>checked.add(role+'/'+n));
+    partial.forEach(n=>limited.add(role+'/'+n));
+  }
+  for(const k of checked)limited.delete(k);
+  const items=data.entries.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const box=add(log,'div',null,'panel');
+  const format=(r)=> {
+    const n=[...checked].filter(k=>!r||k.startsWith(r+'/')).length;
+    const m=[...limited].filter(k=>!r||k.startsWith(r+'/')).length;
+    return n+' / '+(r?limits[r]:594)+' '+tr('checked','verificate','revisados')+(m?' · '+m+' '+tr('partial','parziali','parciales'):'');
+  };
+  const top=add(box,'div',null,'bar');
+  add(top,'strong',items.length?format():tr('Weekly queue','Verifiche settimanali','Revisiones semanales'),'count');
+  const queue=add(top,'a',tr('View queue','Vedi lista','Ver lista'));
+  queue.href='https://github.com/OSRPC/open-parkinsons-research/blob/main/research/integrity/queue.csv';
+  add(box,'div',tr('Each record counts once. Pilot checks are separate.','Ogni voce conta una volta. Le verifiche pilota sono separate.','Cada registro se cuenta una vez. La revisión piloto se contabiliza por separado.'),'progress');
+  function report(parent,e){
+    const card=add(parent,'div',null,'report');
+    add(card,'small',date(e.date)+' · '+byId(e.role).querySelector('summary span span').textContent,'eyebrow');
+    add(card,'p',e.summary[code]);
+    add(card,'div',e.figures+' '+tr('figures','figure','figuras')+' · '+e.pairs+' '+tr('cross-paper comparisons','confronti tra articoli','comparaciones entre artículos'),'muted');
+    if(e.doi)add(card,'a','DOI '+e.doi+' ↗').href='https://doi.org/'+e.doi;
+  }
+  if(items.length){
+    report(box,items[0]);
+    const more=add(box,'a',tr('Follow this agent','Segui questo agente','Ver este agente')+' ↓');
+    more.href='#'+items[0].role;
+  }else{
+    add(box,'p',tr('The first weekly round starts on 21 December 2026. See the joint pilot below.','Il primo ciclo settimanale inizia il 21 dicembre 2026. I risultati pilota sono qui sotto.','La primera ronda semanal empieza el 21 de diciembre de 2026. Los resultados piloto aparecen a continuación.'));
+  }
+  for(const role of roles){
+    role.querySelector('.role-count').textContent=items.length?format(role.id):'';
+    const list=items.filter(e=>e.role===role.id);
+    const history=role.querySelector('.history');
+    if(list.length)report(history,list[0]);
+    if(list.length>1){
+      const older=add(history,'details');
+      add(older,'summary',tr('Earlier updates','Aggiornamenti precedenti','Actualizaciones anteriores')+' ('+(list.length-1)+')');
+      list.slice(1).forEach(e=>report(older,e));
+    }
+  }
+}
+async function loadUpdates(){
+ for(const address of ["https://raw.githubusercontent.com/OSRPC/open-parkinsons-research/main/research/integrity/updates.json","https://api.github.com/repos/OSRPC/open-parkinsons-research/contents/research/integrity/updates.json?ref=main"]){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+   try{
+     const response=await fetch(address,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github.raw+json'},signal:controller.signal});
+     if(response.ok){const data=await response.json();if(data.version===1)return data;}
+   }catch(e){ /* Try the alternate public endpoint. */ }
+   finally{clearTimeout(timer)}
+ }
+ throw Error('unavailable');
+}
+loadUpdates().then(render).catch(()=>{
+  log.replaceChildren();
+  add(log,'p',tr('Weekly updates could not load. The pilot and its sources are available below.','Aggiornamenti settimanali non disponibili. Di seguito trovi la verifica pilota e le fonti.','No se pudieron cargar las actualizaciones semanales. La revisión piloto y las fuentes siguen disponibles.'),'warning');
+}).finally(openAnchor);
+</script></body></html>
