@@ -25,4 +25,8 @@ public path to the allowlist in `analytics.js`, and link to `/privacy.html`.
 
 ## Research library
 
-`library.html` provides the English resource directory, GEO dataset discovery and publication metadata search. `library.js` retrieves only the pinned public snapshot from the OSRPC research repository (`f2a8ce382f65d8369b8684a4e74b31bb49089cc8`); it does not fetch participant records or full-text articles. Publication shards are gzip-compressed JSON and use browser DecompressionStream. Browsers without it retain provider and download links. Update the source revision, visible counts and retrieval notes together when refreshing the catalogue. Search terms are filtered locally and never sent to visitor analytics.
+`library.html` provides the English resource directory, GEO dataset discovery and publication metadata search. `library.js` retrieves only the pinned public snapshot from the OSRPC research repository (`82b8c631f70358d863aac52bc5950b31e22d6d02`); it does not fetch participant records or full-text articles. Publication shards are gzip-compressed JSON and use browser DecompressionStream. Browsers without it retain provider and download links. Update the source revision, visible counts and retrieval notes together when refreshing the catalogue. Search terms are filtered locally and never sent to visitor analytics.
+
+## Imaging and neuron research
+
+`imaging.html` adds MRI, PET/DaT-SPECT and human neural culture figures, with original source-specific licences and credits in the research repository at `evidence/imaging/media-credits.json`. Figures are unmodified; no raw or controlled patient records are hosted. The page links 18 additional OpenNeuro descriptions, the imaging reading subset, and a clinic discussion guide. It is linked from the homepage and library, listed in the sitemap and included in the existing analytics path allowlist.
